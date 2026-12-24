@@ -87,7 +87,7 @@ docker compose up -d
     # 위의 docker run 명령을 다시 실행
     ```
 
-## 3. 설정 토큰 확인
+## 3. 설정 토큰 확인 { #3-read-the-setup-token }
 
 처음 시작할 때 서버 소유자임을 확인하는 일회용 토큰이 출력됩니다.
 
@@ -109,7 +109,9 @@ docker compose logs corvus | grep setup_token
 !!! tip "다음 단계"
     [첫 프록시 호스트를 추가하세요](first-host.md). 1분 정도면 됩니다.
 
-## 호스트 네트워크로 실행하기(선택) { #run-it-with-host-networking-optional }
+<a id="run-it-with-host-networking-optional"></a>
+
+## 호스트 네트워크로 실행하기(선택)
 
 프록시할 서비스가 서버의 `127.0.0.1`에서만 수신하거나, 기존 NPM이 `network_mode: host`를
 썼다면 `ports:` 대신 호스트 네트워크를 사용합니다.

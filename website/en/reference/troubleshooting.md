@@ -312,7 +312,10 @@ its **When the cache DB is down** setting (see
 - **Console shows Cache DB · Disconnected, or the log has `redis unavailable (connect: …)`:** the
   cache DB cannot be reached. With the built-in one, look for `embedded redis` lines in the log
   (for example another server using its port: set `CORVUS_REDIS_PORT`); with an external one, check
-  the address, the network and the password.
+  the host address, port (`CORVUS_REDIS_PORT`), network and password. If Redis reports `WRONGPASS`,
+  check `CORVUS_REDIS_PASSWORD` and `CORVUS_REDIS_USER`. For a server using `requirepass` without
+  ACL users, set `CORVUS_REDIS_USER=default`; for an ACL-enabled server, set the configured ACL
+  username.
 
 Both states raise an alert (**Cache DB cannot run scripts**, **Cache DB disconnected**) while an
 access queue is enabled.

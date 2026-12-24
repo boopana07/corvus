@@ -300,8 +300,11 @@ IP를 검색하면, 어떤 규칙이나 차단에 막혔는지 행에 표시됩�
       합니다.
 - **콘솔에 캐시 DB · 연결 끊김이 표시되거나 로그에 `redis unavailable (connect: …)`가 있을 때:** 캐시
   DB에 연결할 수 없습니다. 내장 캐시 DB라면 로그에서 `embedded redis` 줄을 찾아보세요(예: 다른
-  서버가 같은 포트를 쓰는 경우 `CORVUS_REDIS_PORT`를 설정). 외부 캐시 DB라면 주소, 네트워크,
-  비밀번호를 확인하세요.
+  서버가 같은 포트를 쓰는 경우 `CORVUS_REDIS_PORT`를 설정). 외부 캐시 DB라면 호스트 주소, 포트
+  (`CORVUS_REDIS_PORT`), 네트워크와 비밀번호를 확인하세요. Redis에서 `WRONGPASS` 오류가 발생하면
+  `CORVUS_REDIS_PASSWORD`와 `CORVUS_REDIS_USER`를 확인하세요. ACL 사용자가 없는 `requirepass`
+  서버라면 `CORVUS_REDIS_USER=default`로 설정하고, ACL을 사용하는 서버라면 설정된 ACL 사용자 이름을
+  지정하세요.
 
 두 상태 모두 접속 대기열이 켜져 있는 동안 알림(**캐시 DB 스크립트 실행 불가**, **캐시 DB 연결 끊김**)이
 울립니다.

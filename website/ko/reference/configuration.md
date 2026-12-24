@@ -26,16 +26,16 @@ services:
 | `CORVUS_ADMIN_CERT` | 컨테이너 안의 관리 TLS 인증서 PEM 경로(기본값 `/data/certs/default/fullchain.pem`). `CORVUS_ADMIN_KEY`와 함께 설정해야 합니다. 하나만 설정하면 시작 시 오류가 발생합니다. `CORVUS_ADMIN_TLS`가 켜져 있을 때만 사용하며 시작할 때 읽습니다 |
 | `CORVUS_ADMIN_KEY` | 컨테이너 안의 관리 TLS 개인 키 PEM 경로(기본값 `/data/certs/default/privkey.pem`). `CORVUS_ADMIN_CERT`와 함께 설정해야 합니다. `CORVUS_ADMIN_TLS`가 켜져 있을 때만 사용하며 시작할 때 읽습니다 |
 | `CORVUS_DB_URL` | SQLite 대신 PostgreSQL 사용. 예: `postgres://corvus:…@db:5432/corvus`. 데이터베이스가 다른 서버에 있다면 `?sslmode=verify-full`(사설 CA는 `sslrootcert=`도)을 붙여 연결을 암호화하고 서버 인증서를 확인하세요. `sslmode`가 없으면 드라이버는 서버가 지원할 때만 암호화하고 인증서를 확인하지 않습니다 |
-| `CORVUS_REDIS_HOST` | 접속 대기열에 외부 Redis/Valkey를 사용합니다(여러 게이트웨이가 하나의 대기열을 공유할 때). 인증에는 `CORVUS_REDIS_USER` 및 `CORVUS_REDIS_PASSWORD`를 사용합니다. Redis 6.2 이상 또는 Valkey가 필요합니다. 기본값: 내장 저장소 |
-| `CORVUS_REDIS_USER` | 외부 Redis/Valkey 인증에 사용되는 사용자 이름. 기본값: `corvus` |
-| `CORVUS_REDIS_PORT` | 127.0.0.1에서 동작하는 내장 접속 대기열 저장소의 포트(기본값 `6379`). `network_mode: host`에서 호스트가 이미 6379를 쓰고 있다면 바꾸세요 |
+| `CORVUS_REDIS_HOST` | 접속 대기열에 외부 Redis/Valkey를 사용합니다(여러 게이트웨이가 하나의 대기열을 공유할 때). 인증에는 `CORVUS_REDIS_USER` 및 `CORVUS_REDIS_PASSWORD`를 사용합니다. 호스트 이름이나 주소만 입력하고 포트는 입력하지 마세요. 포트는 `CORVUS_REDIS_PORT`로 별도 설정합니다. 예를 들어 `CORVUS_REDIS_HOST=redis`와 `CORVUS_REDIS_PORT=6380`을 사용하세요. `CORVUS_REDIS_HOST=redis:6380`처럼 설정하면 안 됩니다. Redis 6.2 이상 또는 Valkey가 필요합니다. 기본값: 내장 저장소 |
+| `CORVUS_REDIS_USER` | 외부 Redis/Valkey 인증에 사용되는 사용자 이름. 기본값: `corvus`. Redis 서버가 ACL 사용자 없이 `requirepass`만 사용하는 비밀번호 전용 인증 방식이라면 이 값을 `default`로 설정하세요. ACL 사용자를 사용하는 서버라면 해당 ACL 사용자의 이름을 설정하세요 |
+| `CORVUS_REDIS_PORT` | 접속 대기열 저장소에 사용하는 포트입니다. `CORVUS_REDIS_HOST`로 외부 Redis/Valkey 서버를 지정한 경우에도 이 설정이 적용됩니다. 예를 들어 외부 서버가 포트 `6380`에서 수신 대기한다면 `6380`으로 설정하세요. 기본값: `6379` |
 | `CORVUS_REDIS_MAXMEMORY` | 내장 접속 대기열 저장소(Valkey)의 메모리 제한. 기본값: `256mb` |
 | `CORVUS_REDIS_LUA_MODULE` | 내장 접속 대기열 저장소(Valkey)가 시작할 때 불러오는 Lua 엔진 모듈의 경로. 기본값: 이미지에 들어 있는 `/usr/lib/valkey/modules/lua.so`. 접속 대기열에 꼭 필요하므로 공식 이미지에서는 바꾸지 마세요. 파일이 있을 때만 불러오므로, 값을 비우거나 없는 경로를 넣으면 모듈 없이 시작합니다. Valkey에 Lua가 내장된 사용자 지정 이미지에서만 쓰세요. `CORVUS_REDIS_HOST`를 쓰면 사용되지 않습니다 |
 | `CORVUS_GEOIP` | `off`로 설정하여 보안 규칙의 국가 조건에 사용되는 DB-IP Lite 국가 데이터베이스의 월별 다운로드를 비활성화합니다. 기본값: `on` |
 | `CORVUS_GEOIP_URL` | 기본 월별 URL 대신 이 URL에서 DB-IP Lite 국가 CSV(`.csv.gz`)를 다운로드합니다. 미러 서버나 인터넷에 접속할 수 없는 설치 환경에서 유용합니다. 기본값: 월별 DB-IP Lite URL |
 | `CORVUS_IMPORT_DIR` | [NPM 가져오기](../getting-started/migrate-npm.md)에 쓸, 읽기 전용 NPM 볼륨이 있는 디렉터리 |
 | `CORVUS_RULES_URL` | 선택 사항. 서명된 관리형 규칙 번들의 URL |
-| `CORVUS_SETUP_TOKEN` | 로그에서 무작위 값을 찾는 대신 일회용 [설정 토큰](../getting-started/install.md)을 직접 정합니다(12자 이상). 관리자가 아직 없을 때만 쓰입니다 |
+| `CORVUS_SETUP_TOKEN` | 로그에서 무작위 값을 찾는 대신 일회용 [설정 토큰](../getting-started/install.md#3-read-the-setup-token)을 직접 정합니다(12자 이상). 관리자가 아직 없을 때만 쓰입니다 |
 | `CORVUS_DB_URL_FILE`, `CORVUS_REDIS_PASSWORD_FILE`, `CORVUS_SETUP_TOKEN_FILE` | 해당 값을 환경 변수 대신 파일에서 읽습니다. 예: `/run/secrets/corvus_db_url`의 [Docker secret](https://docs.docker.com/compose/how-tos/use-secrets/). 파일에는 값만 넣습니다. 자격 증명을 바꾸려면 파일을 교체하고 컨테이너를 다시 시작하세요. 변수와 `_FILE` 형태를 함께 설정하면 오류입니다 |
 | `CORVUS_SECRETS_DIR` | 콘솔에서 파일 참조로 입력한 비밀 값이 있어야 하는 디렉터리(기본값 `/run/secrets`, Docker가 secret을 마운트하는 곳. Kubernetes에서는 Secret 볼륨을 그 아래에 마운트하거나 이 변수를 `mountPath`로 지정하세요). DNS 인증 정보, SSO 클라이언트 시크릿, 알림 채널의 비밀 값을 `file:/run/secrets/<이름>`으로 입력하면 쓸 때마다 그 파일을 읽으므로, 파일만 교체하면 재시작 없이 값이 바뀝니다. [파일에서 비밀 값 읽기](../proxy/certificates.md#secrets-from-a-file)를 참고하세요. 이 디렉터리 밖의 파일(심볼릭 링크를 거치더라도)과 Corvus 자체 `*_FILE` 설정의 파일은 거부합니다 |
 | `CORVUS_CA_BUNDLE` | [HTTPS 백엔드 검증](../proxy/proxy-hosts.md#https-backends-certificate-verification)에 쓰는 공개 CA PEM 파일(기본값 `/etc/ssl/certs/ca-certificates.crt`). 호스트에 **신뢰할 CA 인증서**를 넣으면 그 호스트에서는 그것이 대신 쓰입니다 |
@@ -58,8 +58,8 @@ services:
 
 `CORVUS_GATEWAY`, `CORVUS_UPDATE_CHECK`, `CORVUS_ADMIN_TLS`는 `true`/`false`(또는 `1`/`0`)를 사용하며, 그 밖의 값은 무시되고 시작 시 로그에 경고가 남습니다. `CORVUS_GEOIP`, `CORVUS_IPV6`, `CORVUS_HTTP3`, `CORVUS_COMPRESSION`은 각 행에 적힌 단어를, `CORVUS_LOOPBACK`은 `host`(기본값) 또는 `container`(소문자 그대로)를 사용하며, 그 밖의 값은 무시되고 시작 시 로그에 경고가 남습니다.
 
-이미지의 Docker 상태 검사는 게이트웨이에 묻습니다. 게이트웨이 없이 동작하는 노드(`CORVUS_GATEWAY=false`)에서는
-`CORVUS_HEALTH_LISTEN`을 설정하고 상태 검사가 health 리스너를 보게 바꾸세요.
+이미지의 Docker 상태 검사는 게이트웨이에 묻습니다. 게이트웨이 없이 동작하는 노드
+(`CORVUS_GATEWAY=false`)에서는 `CORVUS_HEALTH_LISTEN`을 설정하고 상태 검사가 health 리스너를 보게 바꾸세요.
 
 ```yaml
     healthcheck:
@@ -77,5 +77,4 @@ services:
 | `history/` | 트래픽 기록과 요청 로그 |
 | `geoip/` | DB-IP Lite 국가 데이터베이스(월별 다운로드, 업데이트를 비활성화하려면 `CORVUS_GEOIP=off`로 설정) |
 
-컨테이너는 권한 없는 사용자 `10001`(또는 `PUID`)로 실행되며, 처음 시작할 때 `./data`의 소유권을
-가져옵니다.
+컨테이너는 권한 없는 사용자 `10001`(또는 `PUID`)로 실행되며, 처음 시작할 때 `./data`의 소유권을 가져옵니다.
